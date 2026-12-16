@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DocumentIntelligence.Api/DocumentIntelligence.Api.csproj" />
+    <Project Path="src/DocumentIntelligence.Application/DocumentIntelligence.Application.csproj" />
+    <Project Path="src/DocumentIntelligence.Domain/DocumentIntelligence.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DocumentIntelligence.Application.Tests/DocumentIntelligence.Application.Tests.csproj" />
+  </Folder>
+</Solution>
