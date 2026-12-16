@@ -2,7 +2,7 @@
 
 The project will be developed in small commits. Each day ends with a working build, tests, and one pushed commit.
 
-## Day 1 — solution and classification slice
+## Day 1 — solution and classification slice ✅
 
 - Domain document model
 - Classifier interface and rule-based implementation
