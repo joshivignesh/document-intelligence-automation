@@ -3,6 +3,7 @@ using DocumentIntelligence.Domain;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSingleton<IDocumentClassifier, RuleBasedDocumentClassifier>();
+builder.Services.AddSingleton<IDocumentIntakeService, InMemoryDocumentIntakeService>();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
@@ -20,6 +21,18 @@ app.MapPost("/documents/classify", (ClassifyDocumentRequest request, IDocumentCl
 
     var result = classifier.Classify(request.FileName, request.Text);
     return Results.Ok(result);
+});
+
+app.MapPost("/documents/intake", (DocumentIntakeRequest request, IDocumentIntakeService intake) =>
+{
+    try
+    {
+        return Results.Ok(intake.Intake(request));
+    }
+    catch (ArgumentException exception)
+    {
+        return Results.BadRequest(new { error = exception.Message });
+    }
 });
 
 app.Run();
