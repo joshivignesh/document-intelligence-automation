@@ -17,7 +17,7 @@ Delivered:
 - Local API smoke test passes for health and invoice classification.
 - README and 10-day implementation plan added.
 
-## Day 2 — 2026-12-17 — complete
+## Day 2 — 2026-12-18 — complete
 
 Commit: `b997f03 Day 2: add document intake validation`
 
