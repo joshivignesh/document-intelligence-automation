@@ -9,7 +9,7 @@ The project will be developed in small commits. Each day ends with a working bui
 - API health and classification endpoints
 - Unit tests
 
-## Day 2 — document intake
+## Day 2 — document intake ✅
 
 - Upload metadata contract
 - File size and content-type validation
