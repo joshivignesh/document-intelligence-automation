@@ -32,9 +32,22 @@ Delivered:
 - Four additional unit tests; six total tests pass.
 - API smoke test confirmed first intake returns `duplicate: false` and the repeated request returns `duplicate: true`.
 
-## Next session — Day 3
+## Day 3 — 2026-12-18 — complete
 
-Implement the extraction boundary: local text extraction, the Azure Document Intelligence adapter interface, a fake adapter, and contract tests.
+Commit: `Add document extraction boundary`
 
+Delivered:
+
+- `IDocumentTextExtractor` shared contract.
+- Local `text/plain` extractor.
+- Azure Document Intelligence client interface.
+- Azure adapter that maps provider output to the common extraction result.
+- Fake Azure client in tests; no cloud credentials required.
+- Unsupported local content types are rejected.
+- Nine unit tests pass.
+
+## Next session — field extraction and validation
+
+Add invoice fields, required-field rules, confidence per field, and a validation result model.
 
 Do not add Azure credentials, real documents, generated `bin/obj` files, or broad framework scaffolding.

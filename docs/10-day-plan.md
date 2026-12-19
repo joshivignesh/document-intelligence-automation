@@ -16,7 +16,7 @@ The project will be developed in small commits. Each day ends with a working bui
 - Idempotency key
 - In-memory intake store
 
-## Day 3 — extraction boundary
+## Day 3 — extraction boundary ✅
 
 - `IDocumentTextExtractor` interface
 - Local text extractor
