@@ -9,9 +9,12 @@ The first version will support document classification, field extraction, valida
 - .NET 10 solution with Domain, Application, API, and test projects
 - Rule-based document classifier
 - Confidence threshold that sends uncertain documents to review
+- Rule-based invoice field extraction with per-field confidence
+- Required-field validation with a low-confidence floor
 - `GET /health`
 - `POST /documents/classify`
-- Three passing unit tests
+- `POST /documents/extract-fields`
+- Fifteen passing unit tests
 
 ## Run locally
 

@@ -46,8 +46,23 @@ Delivered:
 - Unsupported local content types are rejected.
 - Nine unit tests pass.
 
-## Next session — field extraction and validation
+## Invoice field extraction — complete
 
-Add invoice fields, required-field rules, confidence per field, and a validation result model.
+Commit: `Add invoice field extraction and validation`
+
+Delivered:
+
+- `InvoiceFields` contract naming the four required invoice fields.
+- `IInvoiceFieldExtractor` and a rule-based extractor for invoice number, supplier, invoice date, and total amount.
+- Per-field confidence values in the `0.90–0.95` range.
+- `ValidationResult` domain model with missing-field and low-confidence reporting.
+- `IInvoiceValidator` and `RequiredFieldValidator` with a `0.85` confidence floor.
+- `POST /documents/extract-fields` endpoint.
+- Six additional unit tests; fifteen tests pass.
+- API smoke checks confirmed valid, incomplete, and blank payload handling.
+
+## Next session — review workflow
+
+Add a review queue with approve, reject, and edit actions, plus audit events.
 
 Do not add Azure credentials, real documents, generated `bin/obj` files, or broad framework scaffolding.
