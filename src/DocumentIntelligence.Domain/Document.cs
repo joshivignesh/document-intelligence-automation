@@ -13,7 +13,8 @@ public enum DocumentStatus
     Received,
     Classified,
     NeedsReview,
-    Approved
+    Approved,
+    Rejected
 }
 
 public sealed record ExtractedField(string Name, string Value, decimal Confidence);
@@ -56,5 +57,29 @@ public sealed class Document
         if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Field name is required.", nameof(name));
         if (confidence is < 0 or > 1) throw new ArgumentOutOfRangeException(nameof(confidence));
         _fields.Add(new ExtractedField(name, value, confidence));
+    }
+
+    public void MarkForReview() => Status = DocumentStatus.NeedsReview;
+
+    public void Approve() => Status = DocumentStatus.Approved;
+
+    public void Reject() => Status = DocumentStatus.Rejected;
+
+    public string? UpsertField(string name, string value, decimal confidence)
+    {
+        if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("Field name is required.", nameof(name));
+        if (value is null) throw new ArgumentException("Field value is required.", nameof(value));
+        if (confidence is < 0 or > 1) throw new ArgumentOutOfRangeException(nameof(confidence));
+
+        var index = _fields.FindIndex(field =>
+            string.Equals(field.Name, name, StringComparison.OrdinalIgnoreCase));
+        string? previousValue = index >= 0 ? _fields[index].Value : null;
+
+        if (index >= 0)
+            _fields[index] = new ExtractedField(_fields[index].Name, value, confidence);
+        else
+            _fields.Add(new ExtractedField(name, value, confidence));
+
+        return previousValue;
     }
 }

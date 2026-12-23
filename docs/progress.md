@@ -61,8 +61,24 @@ Delivered:
 - Six additional unit tests; fifteen tests pass.
 - API smoke checks confirmed valid, incomplete, and blank payload handling.
 
-## Next session — review workflow
+## Review workflow — complete
 
-Add a review queue with approve, reject, and edit actions, plus audit events.
+Commit: `Add review workflow with audit events`
+
+Delivered:
+
+- `ReviewAction` and `AuditEvent` domain model.
+- In-memory review queue with approve, reject, and edit decisions.
+- Human edits upsert fields at `1.00` confidence and record the previous value.
+- Rejections require a note; decided documents leave the queue and cannot be decided twice.
+- Append-only audit events with actor, timestamp, action, old value, new value, and note.
+- `GET /documents/review-queue`, `POST /documents/review-queue`, and `POST /documents/{id}/review`.
+- String enum JSON binding for review actions.
+- Seven additional unit tests; twenty-two tests pass.
+- API smoke checks: approve, edit, queue removal, 404 for an unknown id, and 400 for invalid input.
+
+## Next session — Python model service
+
+Add a small FastAPI service contract and a .NET HTTP client with timeout, retry rules, and failure handling. Add contract tests without calling a paid model.
 
 Do not add Azure credentials, real documents, generated `bin/obj` files, or broad framework scaffolding.

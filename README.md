@@ -11,10 +11,15 @@ The first version will support document classification, field extraction, valida
 - Confidence threshold that sends uncertain documents to review
 - Rule-based invoice field extraction with per-field confidence
 - Required-field validation with a low-confidence floor
+- In-memory review queue with approve, reject, and edit decisions
+- Append-only audit events with actor, old value, and new value
 - `GET /health`
 - `POST /documents/classify`
 - `POST /documents/extract-fields`
-- Fifteen passing unit tests
+- `GET /documents/review-queue`
+- `POST /documents/review-queue`
+- `POST /documents/{id}/review`
+- Twenty-two passing unit tests
 
 ## Run locally
 

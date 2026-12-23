@@ -23,14 +23,14 @@ The project will be developed in small commits. Each day ends with a working bui
 - Azure Document Intelligence adapter contract
 - Fake adapter for tests
 
-## Day 4 — field extraction and validation
+## Day 4 — field extraction and validation ✅
 
 - Invoice fields
 - Required-field rules
 - Confidence per field
 - Validation result model
 
-## Day 5 — review workflow
+## Day 5 — review workflow ✅
 
 - Review queue
 - Approve, reject, and edit actions
