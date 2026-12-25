@@ -36,6 +36,32 @@ Content-Type: application/json
 {"fileName":"invoice-001.pdf","text":"Invoice amount due 1200 EUR"}
 ```
 
+## Review endpoint walkthrough
+
+The review flow is in-memory and needs no cloud credentials. From the repo root, with the API running:
+
+```bash
+DOC=$(curl -s -X POST http://localhost:5000/documents/review-queue \
+  -H 'Content-Type: application/json' \
+  -d '{"fileName":"invoice-001.pdf","contentType":"application/pdf"}' \
+  | python3 -c 'import json,sys; print(json.load(sys.stdin)["id"])')
+
+curl -s -X POST "http://localhost:5000/documents/$DOC/review" \
+  -H 'Content-Type: application/json' \
+  -d '{"action":"Edit","actor":"reviewer@example.com","fieldName":"supplier","newValue":"Correct Supplier"}'
+```
+
+`action` is a string because the API registers `JsonStringEnumConverter`. Use `"Approve"` for an approval or `"Reject"` with a `note` for a rejection; an edit records the old value, new value, actor and timestamp as an append-only audit event. Unknown document ids return `404`, and a rejection without a note returns `400`.
+
+## Local implementations and seams
+
+| Concern | Registered locally | Seam / not yet wired |
+| --- | --- | --- |
+| Classification | `RuleBasedDocumentClassifier` | — |
+| Field extraction and validation | `RuleBasedInvoiceFieldExtractor`, `RequiredFieldValidator` | — |
+| Text extraction | `LocalTextExtractor` (request text) | `AzureDocumentTextExtractor` behind `IAzureDocumentIntelligenceClient`; adapter only, no credentials or live calls |
+| Review state | `InMemoryReviewService` | Persistence adapter not implemented |
+
 ## Project direction
 
 The rule-based classifier is deliberately small. It will be replaced step by step with document extraction, model adapters, validation rules, review actions, and evaluation data rather than one large AI integration.
