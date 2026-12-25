@@ -10,6 +10,17 @@ builder.Services.AddSingleton<IDocumentIntakeService, InMemoryDocumentIntakeServ
 builder.Services.AddSingleton<IInvoiceFieldExtractor, RuleBasedInvoiceFieldExtractor>();
 builder.Services.AddSingleton<IInvoiceValidator, RequiredFieldValidator>();
 builder.Services.AddSingleton<IReviewService, InMemoryReviewService>();
+builder.Services.AddHttpClient("model-service");
+builder.Services.AddSingleton<IModelAnalysisClient>(services =>
+{
+    var options = new ModelServiceOptions
+    {
+        BaseUrl = new Uri(builder.Configuration["ModelService:BaseUrl"] ?? "http://127.0.0.1:8000")
+    };
+    var http = services.GetRequiredService<IHttpClientFactory>().CreateClient("model-service");
+    var primary = new PythonModelAnalysisClient(http, options);
+    return new FallbackModelAnalysisClient(primary, new LocalRuleModelAnalysisClient());
+});
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
@@ -19,6 +30,11 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+
+app.MapPost("/documents/model-analysis", async (
+    ModelAnalysisRequest request,
+    IModelAnalysisClient client) =>
+    Results.Ok(await client.AnalyzeAsync(request.Text)));
 
 app.MapPost("/documents/classify", (ClassifyDocumentRequest request, IDocumentClassifier classifier) =>
 {

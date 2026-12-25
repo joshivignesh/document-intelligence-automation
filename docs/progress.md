@@ -77,8 +77,18 @@ Delivered:
 - Seven additional unit tests; twenty-two tests pass.
 - API smoke checks: approve, edit, queue removal, 404 for an unknown id, and 400 for invalid input.
 
-## Next session — Python model service
+## Model service client
 
-Add a small FastAPI service contract and a .NET HTTP client with timeout, retry rules, and failure handling. Add contract tests without calling a paid model.
+- `POST /documents/model-analysis` accepts `{"text": "..."}` and returns `label`, `confidence`, and `flags`.
+- Python contract: `POST {BaseUrl}/analyze` with `{"text": "..."}`; response fields `label`, `confidence`, `flags`.
+- Retries only transient failures (429, 5xx, timeouts, connection errors) with a bounded attempt count and short backoff; 4xx responses fail immediately.
+- `FallbackModelAnalysisClient` uses `LocalRuleModelAnalysisClient` when the primary service fails, so the pipeline runs offline with no credentials and no paid model calls.
+- `ModelService:BaseUrl` configures the Python service; default is `http://127.0.0.1:8000`.
+- Six additional unit tests; twenty-eight pass.
+- Smoke check: health `200`; model-analysis `200` with `local-rule-fallback` when no Python service is running.
+
+## Next session — persistence adapter
+
+Add a persistence adapter for review state and replace the in-memory store. Keep the deterministic fallback and the existing API contract.
 
 Do not add Azure credentials, real documents, generated `bin/obj` files, or broad framework scaffolding.

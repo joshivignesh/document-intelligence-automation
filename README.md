@@ -53,6 +53,16 @@ curl -s -X POST "http://localhost:5000/documents/$DOC/review" \
 
 `action` is a string because the API registers `JsonStringEnumConverter`. Use `"Approve"` for an approval or `"Reject"` with a `note` for a rejection; an edit records the old value, new value, actor and timestamp as an append-only audit event. Unknown document ids return `404`, and a rejection without a note returns `400`.
 
+## Model analysis endpoint
+
+`POST /documents/model-analysis` accepts `{"text": "..."}` and returns `label`, `confidence`, and `flags`. The .NET client calls a Python service at `ModelService:BaseUrl` (default `http://127.0.0.1:8000`), retries only transient failures, and then falls back to a deterministic local rule when that service is unavailable. No credentials or paid model calls are required.
+
+```bash
+curl -s -X POST http://localhost:5000/documents/model-analysis \
+  -H 'Content-Type: application/json' \
+  -d '{"text":"Invoice 1200 EUR"}'
+```
+
 ## Local implementations and seams
 
 | Concern | Registered locally | Seam / not yet wired |
@@ -61,6 +71,7 @@ curl -s -X POST "http://localhost:5000/documents/$DOC/review" \
 | Field extraction and validation | `RuleBasedInvoiceFieldExtractor`, `RequiredFieldValidator` | — |
 | Text extraction | `LocalTextExtractor` (request text) | `AzureDocumentTextExtractor` behind `IAzureDocumentIntelligenceClient`; adapter only, no credentials or live calls |
 | Review state | `InMemoryReviewService` | Persistence adapter not implemented |
+| Model analysis | `LocalRuleModelAnalysisClient` fallback | `PythonModelAnalysisClient` with bounded timeout and retry rules |
 
 ## Project direction
 
